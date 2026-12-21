@@ -130,8 +130,7 @@ fi
 if [ "$DEPLOY" = true ]; then
     echo -e "${GREEN}Deploying to Clojars...${NC}"
 
-    # Version comes from the single source of truth (root VERSION file)
-    VERSION=$(tr -d '[:space:]' < ../VERSION)
+    VERSION=$(tr -d '[:space:]' < VERSION)
     JAR_FILE="target/atlas-ui-${VERSION}.jar"
 
     if [ ! -f "$JAR_FILE" ]; then

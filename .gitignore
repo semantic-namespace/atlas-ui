@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+.shadow-cljs/
+.cpcache/
+.nrepl-port
+target/
+pom.xml
+resources/public/atlas-ui/js/
+resources/public-v2/atlas-ui/js/
+resources/public-v3/atlas-ui/js/

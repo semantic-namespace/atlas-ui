@@ -213,7 +213,6 @@ Graph visualization with multi-aspect query builder and lens system.
 
 **Development:**
 ```bash
-cd ui
 npx shadow-cljs watch atlas-ui
 # Hot-reload at http://localhost:8081
 ```
@@ -236,7 +235,6 @@ Aspect-centric and entity-centric dual map visualization.
 
 **Development:**
 ```bash
-cd ui
 npx shadow-cljs watch atlas-ui-v2
 # Hot-reload at http://localhost:8083
 ```

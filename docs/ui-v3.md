@@ -19,7 +19,7 @@ This decoupling means the browser is always in sync with both the LLM's intent a
   {:ui-version :v3
    :open-browser? false
    :port 8082
-   :file-root "/path/to/atlas/ui/resources/public-v3"})
+   :file-root "/path/to/atlas-ui/resources/public-v3"})
 
 ;; Navigate from the REPL or any tool
 (clojure.data.json/write-str
@@ -169,11 +169,11 @@ GET  /api/v3/registry
 ## Source Files
 
 ```
-ui/src/atlas_ui_v3/
+src/atlas_ui_v3/
 ├── core.cljs        — all UI logic (single-file PoC)
 └── api.cljs         — SSE subscription + registry fetch
 
-ui/resources/public-v3/
+resources/public-v3/
 └── index.html       — shell page; mounts #app
 ```
 
@@ -181,7 +181,6 @@ ui/resources/public-v3/
 
 ```bash
 # Compile ClojureScript (one-shot)
-cd ui
 npx shadow-cljs release atlas-ui-v3
 
 # Watch mode (hot reload)
@@ -195,7 +194,7 @@ Start the backend from the REPL:
   {:ui-version :v3
    :open-browser? false
    :port 8082
-   :file-root "/path/to/atlas/ui/resources/public-v3"})
+   :file-root "/path/to/atlas-ui/resources/public-v3"})
 ```
 
 > **ZipException note:** Always pass `:file-root` pointing to the compiled resources directory. Without it, the JVM serves from the JAR — if the JAR is stale or open by another process you'll see `ZipFile invalid LOC header`. The `:file-root` option bypasses the JAR entirely.

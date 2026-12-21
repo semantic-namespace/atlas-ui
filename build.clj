@@ -4,11 +4,8 @@
             [clojure.java.io :as io]))
 
 (def lib 'io.github.semantic-namespace/atlas-ui)
-;; Single source of version truth for all modules: the root VERSION file.
-;; Build normally runs from the module dir (../VERSION); fall back to VERSION
-;; when invoked from the repo root.
-(def version
-  (.trim (slurp (if (.exists (io/file "../VERSION")) "../VERSION" "VERSION"))))
+;; The version is the VERSION file's.
+(def version (.trim (slurp "VERSION")))
 (def class-dir "target/classes")
 (def basis (b/create-basis {:project "deps.edn"}))
 (def jar-file (format "target/%s-%s.jar" (name lib) version))
@@ -23,12 +20,12 @@
                 :version version
                 :basis basis
                 :src-dirs ["src"]
-                :scm {:url "https://github.com/semantic-namespace/atlas"
-                      :connection "scm:git:git://github.com/semantic-namespace/atlas.git"
-                      :developerConnection "scm:git:ssh://git@github.com/semantic-namespace/atlas.git"
+                :scm {:url "https://github.com/semantic-namespace/atlas-ui"
+                      :connection "scm:git:git://github.com/semantic-namespace/atlas-ui.git"
+                      :developerConnection "scm:git:ssh://git@github.com/semantic-namespace/atlas-ui.git"
                       :tag (str "v" version)}
                 :pom-data [[:description "Atlas UI: visual explorer for atlas registries (dev tool)"]
-                           [:url "https://github.com/semantic-namespace/atlas"]
+                           [:url "https://github.com/semantic-namespace/atlas-ui"]
                            [:licenses
                             [:license
                              [:name "MIT License"]
